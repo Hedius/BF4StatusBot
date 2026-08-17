@@ -1,6 +1,6 @@
 # Docker image for E4GL_BF4Status_DiscordBot
 # Creator:  H3dius/Hedius gitlab.com/hedius
-FROM python:3.12
+FROM python:3.14
 
 # User and Group ID of the account used for execution
 ARG UID=4000
@@ -8,7 +8,7 @@ ARG GID=4000
 
 LABEL maintainer="Hedius @ gitlab.com/hedius" \
       description="image for E4GL_BF4StatusBot" \
-      version="1.2.0"
+      version="1.3.0"
 
 # account for execution of script
 RUN groupadd -r -g $GID  pythonRun && \

@@ -1,5 +1,4 @@
-nextcord==2.6.0
-aiohttp==3.13.13
-numpy==2.2.0
-dynaconf==3.2.13
-setuptools
+nextcord==3.2.0
+aiohttp==3.14.3
+numpy==2.5.2
+dynaconf==3.3.5

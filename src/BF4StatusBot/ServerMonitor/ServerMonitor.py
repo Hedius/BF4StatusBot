@@ -17,12 +17,12 @@ import json
 import logging
 import re
 from enum import Enum
+from importlib.resources import files
 from typing import Optional
 
 import aiohttp
 import nextcord
 import numpy
-import pkg_resources
 
 
 class ServerMonitor:
@@ -60,16 +60,19 @@ class ServerMonitor:
     def load_resources(self):
         """
         Load resources/maps.json to self.maps
-        self.map (dict) connects the engine name of maps with
+
+        self.maps (dict) connects the engine name of maps with
         their human-readable name
         """
-        resource_package = __name__
-        with pkg_resources.resource_stream(resource_package,
-                                           self.resource_maps) as file:
+        # Assuming self.resource_maps is a path/filename string like "maps.json" or "resources/maps.json"
+        package_files = files(__name__)
+
+        # Resolve the resource path directly
+        resource_path = package_files.joinpath(self.resource_maps)
+
+        with resource_path.open("r", encoding="utf-8") as file:
             maps = json.load(file)
-            self.maps = {}
-            for cur_map in maps:
-                self.maps[cur_map.upper()] = maps[cur_map]
+            self.maps = {cur_map.upper(): name for cur_map, name in maps.items()}
 
     def get_readable_map_name(self, engine_name: str) -> str:
         """
